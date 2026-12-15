@@ -4101,35 +4101,421 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       
           
           
-            <details class="product-info__desc product-info__desc--benefits" open="">
-              <summary class="product-info__desc-title">Effectively Cleaning</summary>
-              <div class="product-info__desc-body">
-                <ul class="product-info__benefits">
-                  
-                    <li class="product-info__benefit">
-                      
-                        <img src="./assets/Minimal_Scrubbing_3333aba5-f280-4ca7-8359-119f004b6adf_40x.png" alt="" width="40" height="40" loading="lazy">
-                      
-                      <span>Minimal Scrubbing</span>
-                    </li>
-                  
-                    <li class="product-info__benefit">
-                      
-                        <img src="./assets/Shining_40x.png" alt="" width="40" height="40" loading="lazy">
-                      
-                      <span>Restores Sparkling Shine</span>
-                    </li>
-                  
-                    <li class="product-info__benefit">
-                      
-                        <img src="./assets/Tough_on_Stain_40x.png" alt="" width="40" height="40" loading="lazy">
-                      
-                      <span>Tough on Stains</span>
-                    </li>
-                  
+            <!-- Reels + USP row (replaces the "Effectively Cleaning" dropdown) -->
+            <style>
+              .hp-reels { --teal: #006056; --ink: #17211f; --muted: #4c5b58; --line: #d9e4e1;
+                margin: 22px 0 4px; font-family: 'Poppins', sans-serif; color: var(--ink); }
+              .hp-reels__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+              .hp-reels__title { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+              .hp-reels__hint { font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+              .hp-reels__track { display: grid; grid-auto-flow: column; grid-auto-columns: 132px; gap: 10px; margin: 0 -16px; padding: 2px 16px 6px;
+                overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; list-style: none; }
+              .hp-reels__track::-webkit-scrollbar { display: none; }
+              .hp-reels__item { scroll-snap-align: start; }
+              .hp-reels__card { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 0; border-radius: 14px; overflow: hidden;
+                background: #dbeced; cursor: pointer; color: #fff; text-align: left; box-shadow: 0 6px 16px -10px rgba(10, 31, 28, .45); transition: transform .25s ease; }
+              .hp-reels__card:hover { transform: translateY(-2px); }
+              .hp-reels__card:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+              .hp-reels__card img, .hp-reels__card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+              .hp-reels__card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.62)); pointer-events: none; }
+              .hp-reels__play { position: absolute; top: 50%; left: 50%; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; margin: -20px 0 0 -20px;
+                border-radius: 999px; background: rgba(255,255,255,.92); color: var(--teal); box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+              .hp-reels__play svg { width: 16px; height: 16px; margin-left: 2px; }
+              .hp-reels__cap { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; font-size: 12px; font-weight: 600; line-height: 1.3; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+              @media (min-width: 750px) {
+                .hp-reels__track { grid-auto-columns: 150px; margin: 0; padding: 2px 0 6px; scroll-padding: 0; }
+              }
+
+              /* lightbox */
+              .hp-reels__modal { position: fixed; inset: 0; z-index: 9999; display: none; place-items: center; padding: 20px; background: rgba(8, 20, 18, .86); }
+              .hp-reels__modal.is-open { display: grid; }
+              .hp-reels__stage { position: relative; width: min(360px, 100%); aspect-ratio: 9 / 16; max-height: 86vh; border-radius: 16px; overflow: hidden; background: #000; }
+              .hp-reels__stage video, .hp-reels__stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+              .hp-reels__note { position: absolute; left: 12px; right: 12px; bottom: 14px; padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,.55);
+                color: #fff; font: 500 12px/1.4 'Poppins', sans-serif; text-align: center; }
+              .hp-reels__close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 999px;
+                background: rgba(255,255,255,.92); color: var(--ink, #17211f); cursor: pointer; }
+              .hp-reels__close svg { width: 18px; height: 18px; }
+
+              /* USP row (was the "Effectively Cleaning" dropdown) */
+              .hp-usps { display: grid; gap: 10px; margin: 18px 0 8px; font-family: 'Poppins', sans-serif; }
+              .hp-usps__group { position: relative; padding: 26px 10px 14px; border-radius: 18px; background: linear-gradient(160deg, #eef7f4, #e2f1ec); }
+              .hp-usps__group--safe { background: linear-gradient(160deg, #f4f8ee, #e8f2df); }
+              .hp-usps__label { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); margin: 0; padding: 4px 12px; border-radius: 999px;
+                background: #006056; color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 0 0 3px #fff; }
+              .hp-usps__group--safe .hp-usps__label { background: #3f7a3a; }
+              .hp-usps__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+              .hp-usps__item { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+              .hp-usps__ico { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: #fff; box-shadow: 0 6px 14px -8px rgba(0, 74, 66, .45); }
+              .hp-usps__item img { width: 32px; height: 32px; object-fit: contain; }
+              .hp-usps__item > span:last-child { font-size: 12.5px; font-weight: 700; line-height: 1.3; color: #0d3b36; }
+              .hp-usps__group + .hp-usps__group { margin-top: 12px; }
+              @media (min-width: 750px) { .hp-usps { grid-template-columns: 1fr 1fr; gap: 12px; } .hp-usps__group + .hp-usps__group { margin-top: 0; } }
+              @media (max-width: 340px) { .hp-usps__item > span:last-child { font-size: 11.5px; } .hp-usps__ico { width: 48px; height: 48px; } }
+              @media (prefers-reduced-motion: reduce) { .hp-reels__card { transition: none; } }
+            </style>
+
+            <section class="hp-reels" aria-labelledby="hp-reels-title" data-hp-reels>
+              <div class="hp-reels__head">
+                <h2 class="hp-reels__title" id="hp-reels-title">See it in action</h2>
+                <span class="hp-reels__hint">Swipe for more</span>
+              </div>
+              <!-- Placeholder posters: the brand uploads real reels (video + caption) from the theme editor -->
+              <ul class="hp-reels__track">
+                <li class="hp-reels__item"><button type="button" class="hp-reels__card" data-video="" data-poster="./assets/Website_Images_Lime_Scale-02_20d2eae2-9fb0-4f58-907c-6374f430e0f6.jpg" aria-label="Play reel: How to use">
+                  <img src="./assets/Website_Images_Lime_Scale-02_20d2eae2-9fb0-4f58-907c-6374f430e0f6.jpg" alt="" loading="lazy">
+                  <span class="hp-reels__play" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span>
+                  <span class="hp-reels__cap">How to use</span></button></li>
+                <li class="hp-reels__item"><button type="button" class="hp-reels__card" data-video="" data-poster="./assets/Before-09.jpg" aria-label="Play reel: Before and after">
+                  <img src="./assets/Before-09.jpg" alt="" loading="lazy">
+                  <span class="hp-reels__play" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span>
+                  <span class="hp-reels__cap">Before &amp; after</span></button></li>
+                <li class="hp-reels__item"><button type="button" class="hp-reels__card" data-video="" data-poster="./assets/Website_Images_Lime_Scale-03.jpg" aria-label="Play reel: On taps and fittings">
+                  <img src="./assets/Website_Images_Lime_Scale-03.jpg" alt="" loading="lazy">
+                  <span class="hp-reels__play" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span>
+                  <span class="hp-reels__cap">On taps &amp; fittings</span></button></li>
+                <li class="hp-reels__item"><button type="button" class="hp-reels__card" data-video="" data-poster="./assets/Website_Images_Lime_Scale-04.jpg" aria-label="Play reel: Customer review">
+                  <img src="./assets/Website_Images_Lime_Scale-04.jpg" alt="" loading="lazy">
+                  <span class="hp-reels__play" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span>
+                  <span class="hp-reels__cap">Customer review</span></button></li>
+              </ul>
+
+              <div class="hp-reels__modal" role="dialog" aria-modal="true" aria-label="Reel" data-hp-reels-modal>
+                <div class="hp-reels__stage" data-hp-reels-stage></div>
+                <button type="button" class="hp-reels__close" aria-label="Close reel" data-hp-reels-close><svg viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+              </div>
+            </section>
+            <script>
+              (function () {
+                var root = document.querySelector('[data-hp-reels]');
+                if (!root) return;
+                var modal = root.querySelector('[data-hp-reels-modal]');
+                var stage = root.querySelector('[data-hp-reels-stage]');
+                var closeBtn = root.querySelector('[data-hp-reels-close]');
+                var lastCard = null;
+                document.body.appendChild(modal);
+                function close() {
+                  modal.classList.remove('is-open');
+                  stage.innerHTML = '';
+                  document.documentElement.style.overflow = '';
+                  if (lastCard) lastCard.focus();
+                }
+                root.querySelectorAll('.hp-reels__card').forEach(function (card) {
+                  card.addEventListener('click', function () {
+                    lastCard = card;
+                    var src = card.getAttribute('data-video');
+                    stage.innerHTML = '';
+                    if (src) {
+                      var v = document.createElement('video');
+                      v.src = src; v.poster = card.getAttribute('data-poster') || '';
+                      v.controls = true; v.playsInline = true; v.autoplay = true;
+                      stage.appendChild(v);
+                    } else {
+                      var img = document.createElement('img');
+                      img.src = card.getAttribute('data-poster'); img.alt = '';
+                      var note = document.createElement('p');
+                      note.className = 'hp-reels__note';
+                      note.textContent = 'Placeholder: the brand’s reel plays here once it is uploaded in the theme editor.';
+                      stage.appendChild(img); stage.appendChild(note);
+                    }
+                    modal.classList.add('is-open');
+                    document.documentElement.style.overflow = 'hidden';
+                    closeBtn.focus();
+                  });
+                });
+                closeBtn.addEventListener('click', close);
+                modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+                document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('is-open')) close(); });
+              })();
+            </script>
+
+            <!-- Review summary sheet: opens from the star rating under the title. Copy summarised from the product's 346 Judge.me reviews (Dec 2026). -->
+            <style>
+              .jdgm-preview-badge { cursor: pointer; }
+              .hp-rs-link { display: inline-flex; align-items: center; gap: 2px; margin-left: 8px; padding: 0; border: 0; background: none; cursor: pointer;
+                font: 600 13px/1.2 'Poppins', sans-serif; color: #006056; text-decoration: underline; text-underline-offset: 3px; vertical-align: middle; }
+              .hp-rs-link svg { width: 12px; height: 12px; }
+              .hp-rs { --teal: #006056; --ink: #17211f; --muted: #4c5b58; --line: #e1e9e7; --star: #f5a623;
+                position: fixed; inset: 0; z-index: 9998; display: none; font-family: 'Poppins', sans-serif; color: var(--ink); }
+              .hp-rs.is-open { display: block; }
+              .hp-rs__scrim { position: absolute; inset: 0; background: rgba(8, 20, 18, .55); opacity: 0; transition: opacity .25s ease; }
+              .hp-rs__panel { position: absolute; left: 0; right: 0; bottom: 0; max-height: 86vh; display: flex; flex-direction: column; background: #fff;
+                border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.18); transform: translateY(100%); transition: transform .32s cubic-bezier(.2,.8,.2,1); }
+              .hp-rs.is-shown .hp-rs__scrim { opacity: 1; }
+              .hp-rs.is-shown .hp-rs__panel { transform: translateY(0); }
+              .hp-rs__grab { width: 40px; height: 4px; margin: 8px auto 0; border-radius: 99px; background: #d5dedb; }
+              .hp-rs__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 18px 12px; border-bottom: 1px solid var(--line); }
+              .hp-rs__title { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+              .hp-rs__close { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 999px; background: #f1f5f4; color: var(--ink); cursor: pointer; }
+              .hp-rs__close svg { width: 16px; height: 16px; }
+              .hp-rs__body { overflow-y: auto; padding: 16px 18px 8px; -webkit-overflow-scrolling: touch; }
+
+              .hp-rs__score { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; margin-bottom: 16px; }
+              .hp-rs__avg { text-align: center; }
+              .hp-rs__avg b { display: block; font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+              .hp-rs__stars { display: inline-flex; gap: 1px; margin: 6px 0 4px; color: var(--star); }
+              .hp-rs__stars svg { width: 14px; height: 14px; }
+              .hp-rs__avg small { display: block; font-size: 11.5px; color: var(--muted); }
+              .hp-rs__bars { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+              .hp-rs__bar { display: grid; grid-template-columns: 22px minmax(0, 1fr) 34px; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+              .hp-rs__bar span:first-child { display: inline-flex; align-items: center; gap: 2px; }
+              .hp-rs__bar span:first-child svg { width: 10px; height: 10px; color: var(--star); }
+              .hp-rs__track { height: 7px; border-radius: 99px; background: #edf2f1; overflow: hidden; }
+              .hp-rs__fill { display: block; height: 100%; border-radius: inherit; background: var(--teal); }
+              .hp-rs__bar span:last-child { text-align: right; }
+
+              .hp-rs__summary { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: #f2f8f6; font-size: 13.5px; line-height: 1.55; }
+              .hp-rs__label { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--teal); }
+              .hp-rs__h { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
+              .hp-rs__list { display: grid; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+              .hp-rs__list li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; font-size: 13px; line-height: 1.45; }
+              .hp-rs__list svg { width: 18px; height: 18px; margin-top: 1px; }
+              .hp-rs__list--good svg { color: var(--teal); }
+              .hp-rs__list--note svg { color: #b07510; }
+              .hp-rs__foot { padding: 10px 18px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+              .hp-rs__all { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; border: 0; border-radius: 999px; cursor: pointer;
+                background: var(--teal); color: #fff; font: 700 14px/1 'Poppins', sans-serif; }
+              .hp-rs__all:hover { background: #004a42; }
+              .hp-rs__note { margin: 0 0 6px; font-size: 11px; color: var(--muted); }
+
+              @media (min-width: 750px) {
+                .hp-rs__panel { left: 50%; right: auto; top: 50%; bottom: auto; width: 460px; max-height: 82vh; border-radius: 18px; transform: translate(-50%, -46%); opacity: 0;
+                  transition: transform .28s ease, opacity .28s ease; }
+                .hp-rs.is-shown .hp-rs__panel { transform: translate(-50%, -50%); opacity: 1; }
+                .hp-rs__grab { display: none; }
+              }
+              @media (prefers-reduced-motion: reduce) { .hp-rs__scrim, .hp-rs__panel { transition: none; } }
+            </style>
+
+            <div class="hp-rs" data-hp-rs aria-hidden="true">
+              <div class="hp-rs__scrim" data-hp-rs-close></div>
+              <div class="hp-rs__panel" role="dialog" aria-modal="true" aria-labelledby="hp-rs-title">
+                <div class="hp-rs__grab" aria-hidden="true"></div>
+                <div class="hp-rs__head">
+                  <h2 class="hp-rs__title" id="hp-rs-title">What customers say</h2>
+                  <button type="button" class="hp-rs__close" aria-label="Close review summary" data-hp-rs-close><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+                </div>
+                <div class="hp-rs__body">
+                  <div class="hp-rs__score">
+                    <div class="hp-rs__avg">
+                      <b>4.5</b>
+                      <span class="hp-rs__stars" aria-label="4.5 out of 5 stars"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg> <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.4,16.4,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65A8,8,0,0,0,128,181.1V32c.24,0,.27.08.35.26L153,91.86a8,8,0,0,0,6.75,4.92l63.91,5.16c.16,0,.25,0,.34.29S224,102.63,223.84,102.73Z"/></svg></span>
+                      <small>346 reviews</small>
+                    </div>
+                    <ul class="hp-rs__bars" aria-label="Rating breakdown">
+                      <li class="hp-rs__bar"><span>5 <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span><span class="hp-rs__track"><span class="hp-rs__fill" style="width:56%"></span></span><span>56%</span></li>
+                      <li class="hp-rs__bar"><span>4 <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span><span class="hp-rs__track"><span class="hp-rs__fill" style="width:40%"></span></span><span>40%</span></li>
+                      <li class="hp-rs__bar"><span>3 <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span><span class="hp-rs__track"><span class="hp-rs__fill" style="width:1%"></span></span><span>1%</span></li>
+                      <li class="hp-rs__bar"><span>2 <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span><span class="hp-rs__track"><span class="hp-rs__fill" style="width:1%"></span></span><span>1%</span></li>
+                      <li class="hp-rs__bar"><span>1 <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span><span class="hp-rs__track"><span class="hp-rs__fill" style="width:2%"></span></span><span>2%</span></li>
+                    </ul>
+                  </div>
+
+                  <p class="hp-rs__summary"><span class="hp-rs__label">Summary of all reviews</span>Most buyers say it clears limescale and hard-water marks from taps and shower fittings and brings back the shine with very little scrubbing: spray, leave it for a minute or a few, then wipe. Many also use it on shower glass, washbasins and tiles. Light and recent stains usually go in one use; very old buildup can take 2&ndash;3 rounds.</p>
+
+                  <h3 class="hp-rs__h">What customers like</h3>
+                  <ul class="hp-rs__list hp-rs__list--good">
+                    <li><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg><span>Removes white limescale and hard-water stains from taps, faucets and shower fittings</span></li>
+                    <li><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg><span>Brings back the shine with minimal scrubbing; the foam stays on the surface while it works</span></li>
+                    <li><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg><span>Also works on shower glass, washbasins, sinks and bathroom tiles</span></li>
+                    <li><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg><span>Gentle on hands for most people, with a fragrance many find pleasant</span></li>
+                    <li><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg><span>Good value for money; several buyers are on their second bottle</span></li>
+                  </ul>
+
+                  <h3 class="hp-rs__h">Good to know</h3>
+                  <ul class="hp-rs__list hp-rs__list--note">
+                    <li><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-4,48a12,12,0,1,1-12,12A12,12,0,0,1,124,72Zm12,112a16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40a8,8,0,0,1,0,16Z"/></svg><span>Years-old or heavy buildup may need 2&ndash;3 applications, or a longer wait before wiping</span></li>
+                    <li><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-4,48a12,12,0,1,1-12,12A12,12,0,0,1,124,72Zm12,112a16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40a8,8,0,0,1,0,16Z"/></svg><span>Not for plastic fittings or granite; a few buyers saw discolouration on these</span></li>
+                    <li><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-4,48a12,12,0,1,1-12,12A12,12,0,0,1,124,72Zm12,112a16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40a8,8,0,0,1,0,16Z"/></svg><span>A few found the smell strong; gloves help if you have sensitive skin</span></li>
+                  </ul>
+
+                  <p class="hp-rs__note">Summarised from verified customer reviews of this product.</p>
+                </div>
+                <div class="hp-rs__foot">
+                  <button type="button" class="hp-rs__all" data-hp-rs-all>Read all 346 reviews</button>
+                </div>
+              </div>
+            </div>
+            <script>
+              (function () {
+                var sheet = document.querySelector('[data-hp-rs]');
+                if (!sheet) return;
+                document.body.appendChild(sheet);
+                var badge = document.querySelector('.jdgm-preview-badge');
+                var lastFocus = null;
+                if (badge && !badge.querySelector('.hp-rs-link')) {
+                  var link = document.createElement('button');
+                  link.type = 'button'; link.className = 'hp-rs-link';
+                  link.innerHTML = 'Review summary<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg>';
+                  (badge.querySelector('.jdgm-prev-badge') || badge).appendChild(link);
+                }
+                function open() {
+                  lastFocus = document.activeElement;
+                  sheet.classList.add('is-open'); sheet.setAttribute('aria-hidden', 'false');
+                  document.documentElement.style.overflow = 'hidden';
+                  requestAnimationFrame(function () { requestAnimationFrame(function () { sheet.classList.add('is-shown'); }); });
+                  sheet.querySelector('.hp-rs__close').focus();
+                  try { (window.dataLayer = window.dataLayer || []).push({ event: 'review_summary_open', product: 'tap-cleaner-lime-scale-remover' }); } catch (e) {}
+                }
+                function close() {
+                  sheet.classList.remove('is-shown'); sheet.setAttribute('aria-hidden', 'true');
+                  document.documentElement.style.overflow = '';
+                  setTimeout(function () { sheet.classList.remove('is-open'); }, 300);
+                  if (lastFocus && lastFocus.focus) lastFocus.focus();
+                }
+                function onTrigger(e) {
+                  if (!badge || !badge.contains(e.target)) return;
+                  e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+                  open();
+                }
+                document.addEventListener('click', onTrigger, true);
+                document.addEventListener('keydown', function (e) {
+                  if ((e.key === 'Enter' || e.key === ' ') && badge && badge.contains(e.target)) { onTrigger(e); return; }
+                  if (e.key === 'Escape' && sheet.classList.contains('is-open')) close();
+                }, true);
+                sheet.querySelectorAll('[data-hp-rs-close]').forEach(function (el) { el.addEventListener('click', close); });
+                sheet.querySelector('[data-hp-rs-all]').addEventListener('click', function () {
+                  close();
+                  var w = document.querySelector('.jdgm-review-widget');
+                  if (w) setTimeout(function () { w.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 320);
+                });
+              })();
+            </script>
+
+            <div class="hp-usps">
+              <div class="hp-usps__group">
+                <p class="hp-usps__label">Cleans better</p>
+                <ul class="hp-usps__list" aria-label="Cleans better">
+                  <li class="hp-usps__item"><span class="hp-usps__ico"><img src="./assets/Minimal_Scrubbing_3333aba5-f280-4ca7-8359-119f004b6adf_40x.png" alt="" width="40" height="40" loading="lazy"></span><span>Minimal Scrubbing</span></li>
+                  <li class="hp-usps__item"><span class="hp-usps__ico"><img src="./assets/Shining_40x.png" alt="" width="40" height="40" loading="lazy"></span><span>Restores Sparkling Shine</span></li>
+                  <li class="hp-usps__item"><span class="hp-usps__ico"><img src="./assets/Tough_on_Stain_40x.png" alt="" width="40" height="40" loading="lazy"></span><span>Tough on Stains</span></li>
                 </ul>
               </div>
-            </details>
+              <div class="hp-usps__group hp-usps__group--safe">
+                <p class="hp-usps__label">Safe for you</p>
+                <ul class="hp-usps__list" aria-label="Safe for you">
+                  <li class="hp-usps__item"><span class="hp-usps__ico"><img src="./assets/Eco_Friendly.png" alt="" width="40" height="40" loading="lazy"></span><span>Eco Friendly</span></li>
+                  <li class="hp-usps__item"><span class="hp-usps__ico"><img src="./assets/Non_Toxic_1005bb50-5195-48e2-a18f-55136da19eae.png" alt="" width="40" height="40" loading="lazy"></span><span>Non Toxic</span></li>
+                  <li class="hp-usps__item"><span class="hp-usps__ico"><img src="./assets/Plant_Based.png" alt="" width="40" height="40" loading="lazy"></span><span>Plant Based</span></li>
+                </ul>
+              </div>
+            </div>
+            <style>
+              /* Special Offer sits after the USPs: secondary styling, so it never competes with the Add To Cart buttons */
+              .prod__available-offers { margin: 22px 0 8px; }
+              .prod__available-offers .offers-heading h3 { white-space: nowrap; }
+              @media (max-width: 480px) {
+                .prod__available-offers .offers-heading h3 { font-size: 18px !important; }
+                .prod__available-offers .offers-heading svg { width: 20px; height: 20px; }
+                .prod__available-offers .deal-ends-label { font-size: 11px; }
+              }
+            </style>
+            <div class="prod__available-offers">
+            
+              <div class="offers-heading" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  
+                    <svg width="24" height="24" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="50" cy="50" r="45" fill="#00605e" opacity="0.2"></circle>
+                      <circle cx="50" cy="50" r="40" fill="#00605e"></circle>
+                      <text x="50" y="52" font-size="50" font-weight="bold" fill="white" text-anchor="middle" dominant-baseline="middle">%</text>
+                    </svg>
+                  
+                  <h3 class="text-lg font-semibold" style="color:#00605e;margin:0;">Special Offer</h3>
+                </div>
+                <div class="offers-deal-ends-pill">
+                  <span class="deal-ends-label">DEAL ENDS IN :</span>
+                  <span class="offer-deal-timer__pill" id="offers-countdown-template--23156897415404__main">01m : 08s</span>
+                </div>
+              </div>
+            
+            <script>
+              (function(){
+                var secs=120;
+                var el=document.getElementById('offers-countdown-template--23156897415404__main');
+                function tick(){
+                  var m=String(Math.floor(secs/60)).padStart(2,'0');
+                  var s=String(secs%60).padStart(2,'0');
+                  if(el)el.textContent=m+'m : '+s+'s';
+                  secs=secs>0?secs-1:120;
+                }
+                tick();setInterval(tick,1000);
+              })();
+            </script>
+
+            <div class="offers-container flex gap-4">
+
+                            <!-- Offer 3 -->
+              
+                
+                
+                
+                
+
+                <div class="offer-card" data-offer-code="HAPPI8" style="border: 2px solid #00605e; border-radius: 12px; padding: 10px 8px; flex: 1; position: relative; background: #f8fbff;">
+                  
+                    <div class="offer-badge" style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: #00605e; color: white; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; text-transform: uppercase; white-space: nowrap;">
+                      Smart Deal
+                    </div>
+                  
+                  <div class="offer-content" style="margin-top: 6px;">
+                    <h4 class="offer-title" style="font-size: 14px; font-weight: 700; margin-bottom: 6px; text-align: center; line-height: 1.3;">
+                      <a href="https://www.happi-planet.com/pages/build-your-bundle-pack-of-2?variant=47470304198892" style="color: inherit;">
+                        GET 2 PRODUCTS AT 379
+                      </a>
+                    </h4>
+                  </div>
+                </div>
+              
+
+              <!-- Offer 1 -->
+              
+                
+                
+                
+                
+
+                <div class="offer-card" data-offer-code="HAPPI2" style="border: 2px solid #00605e; border-radius: 12px; padding: 10px 8px; flex: 1; position: relative; background: #f8fbff;">
+                  
+                    <div class="offer-badge" style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: #cc162d; color: white; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; text-transform: uppercase; white-space: nowrap;">
+                      MOST POPULAR
+                    </div>
+                  
+                  <div class="offer-content" style="margin-top: 6px;">
+                    <h4 class="offer-title" style="font-size: 14px; font-weight: 700; margin-bottom: 6px; text-align: center; line-height: 1.3;">
+                      <a href="https://www.happi-planet.com/pages/build-your-bundle-pack-of-5?variant=47470304198892" style="color: inherit;">
+                        GET 3 PRODUCTS AT 549
+                      </a>
+                    </h4>
+                  </div>
+                </div>
+              
+
+              <!-- Offer 2 -->
+              
+                
+                
+                
+                
+
+                <div class="offer-card" data-offer-code="HAPPI3" style="border: 2px solid #00605e; border-radius: 12px; padding: 10px 8px; flex: 1; position: relative; background: #f8fbff;">
+                  
+                    <div class="offer-badge" style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: #00605e; color: white; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; text-transform: uppercase; white-space: nowrap;">
+                      Best Value
+                    </div>
+                  
+                  <div class="offer-content" style="margin-top: 6px;">
+                    <h4 class="offer-title" style="font-size: 14px; font-weight: 700; margin-bottom: 6px; text-align: center; line-height: 1.3;">
+                      <a href="https://www.happi-planet.com/pages/build-your-bundle-pack-of-5?variant=47470304198892" style="color: inherit;">
+                        GET 5 PRODUCTS AT 799
+                      </a>
+                    </h4>
+                  </div>
+                </div>
+              
+
+            </div>
+          </div>
           
 
         
@@ -4383,297 +4769,135 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     
       
           
-            <details class="product-info__desc product-info__desc--benefits" open="">
-              <summary class="product-info__desc-title">Safe for you</summary>
-              <div class="product-info__desc-body">
-                <div class="product-info__benefit-grid">
-                    
-                    
-                    
-                    
-                      <div class="product-info__benefit">
-                        <img src="./assets/Eco_Friendly.png" alt="Eco Friendly" loading="lazy" width="50" height="50">
-                        <span>Eco Friendly</span>
-                      </div>
-                    
+            <!-- Product info as visual blocks (replaces the About / Ingredients / Why / FAQs / How to Use / Packaging / More Details / Sustainability dropdowns) -->
+            <style>
+              .hp-info { --teal: #006056; --ink: #17211f; --muted: #4c5b58; --line: #e1e9e7; --mint: #f2f8f6; --amber: #b07510;
+                display: grid; gap: 26px; margin: 26px 0 10px; font-family: 'Poppins', sans-serif; color: var(--ink); letter-spacing: -0.005em; }
+              .hp-info h2 { margin: 0 0 12px; font-size: 18px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+              .hp-info svg { display: block; }
+              .hp-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #e3f1ed; color: var(--teal); flex: none; }
+              .hp-ico img { width: 28px; height: 28px; object-fit: contain; }
+              .hp-num { font-size: 17px; font-weight: 800; color: var(--teal); }
+              .hp-stat { display: grid; place-items: center; min-width: 56px; height: 44px; padding: 0 8px; border-radius: 12px; background: #e3f1ed; color: var(--teal); font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+              .hp-stat img { width: 28px; height: 28px; object-fit: contain; }
 
-                    
-                    
-                    
-                    
-                      <div class="product-info__benefit">
-                        <img src="./assets/Non_Toxic_1005bb50-5195-48e2-a18f-55136da19eae.png" alt="Non Toxic" loading="lazy" width="50" height="50">
-                        <span>Non Toxic</span>
-                      </div>
-                    
+              /* highlights */
+              .hp-hl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+              .hp-hl li { display: grid; gap: 8px; align-content: start; padding: 14px 12px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+              .hp-hl b { display: block; font-size: 14px; font-weight: 700; line-height: 1.3; }
+              .hp-hl span { font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+              .hp-hl li:first-child { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; background: var(--mint); border-color: #cfe3dd; }
+              .hp-hl li:first-child b { font-size: 15px; }
+              .hp-hl .hp-flag { display: inline-block; line-height: 1.4; margin-bottom: 2px; padding: 2px 8px; border-radius: 999px; background: var(--teal); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 
-                    
-                    
-                    
-                    
-                      <div class="product-info__benefit">
-                        <img src="./assets/Plant_Based.png" alt="Plant Based" loading="lazy" width="50" height="50">
-                        <span>Plant Based</span>
-                      </div>
-                    
+              /* how to use */
+              .hp-steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+              .hp-steps::before { content: ""; position: absolute; top: 21px; left: 12.5%; right: 12.5%; height: 2px; background: repeating-linear-gradient(90deg, #b9d6ce 0 6px, transparent 6px 11px); }
+              .hp-steps li { position: relative; display: grid; justify-items: center; gap: 8px; text-align: center; counter-increment: step; }
+              .hp-steps .hp-ico { width: 44px; height: 44px; border-radius: 999px; background: #fff; border: 2px solid var(--teal); }
+              .hp-steps .hp-num { font-size: 16px; }
+              .hp-steps b { font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+              .hp-steps em { display: block; font-style: normal; font-weight: 800; color: var(--teal); font-size: 14px; }
 
-                    
-                    
-                    
-                    
-</div>
-              </div>
-            </details>
-          
 
-        
-    
-      
-          
-            <details class="product-info__desc" open="">
-              <summary class="product-info__desc-title">
-                About this Product
-              </summary>
-              <div class="product-info__desc-body"><ul class="a-unordered-list a-vertical a-spacing-mini">
-<li class="a-spacing-mini">
-<span class="a-list-item"><strong>EASY TO USE: </strong>India’s 1st Foaming Formulation for reduced scrubbing effort, which makes it easier to use.</span><span class="a-list-item"></span><span class="a-list-item"></span>
-</li>
-<li class="a-spacing-mini">
-<span class="a-list-item"><strong>EFFECTIVE CLEANING:</strong> Cleans toughest hard water stains &amp; leaves a sparkling shine.</span><span class="a-list-item"></span><span class="a-list-item"></span>
-</li>
-<li class="a-spacing-mini">
-<span class="a-list-item"><strong>ALL IN ONE CLEANER:</strong> Multipurpose tap cleaner &amp; lime scale remover, suitable for bathroom, shower, taps, fittings, tiles, faucets, sinks, mirrors &amp; more.</span><span class="a-list-item"></span><span class="a-list-item">*</span><span class="a-list-item">(<strong>NOTE- </strong>Do not use on Italian Marble.)</span><span class="a-list-item"></span>
-</li>
-<li class="a-spacing-mini">
-<span class="a-list-item"><strong>USAGE INSTRUCTIONS: </strong>Spray on surface, let it rest for 60 seconds, scrub &amp; rinse with water. Wipe water with a dry cloth.</span><span class="a-list-item"></span><span class="a-list-item"></span>
-</li>
-<li class="a-spacing-mini">
-<span class="a-list-item"><strong>POWERED BY NATURE: </strong>Natural &amp; eco-friendly cleaner to remove hard water stains.</span><span class="a-list-item"></span><span class="a-list-item"></span>
-</li>
-<li class="a-spacing-mini"><span class="a-list-item"><strong>NON-TOXIC: </strong>No toxic fumes, IFRA certified allergen free fragrance.&nbsp;</span></li>
-</ul></div>
-            </details>
-          
+              /* ingredients */
+              .hp-ingr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+              .hp-ingr li { display: grid; justify-items: center; gap: 8px; padding: 14px 8px; border-radius: 14px; background: var(--mint); text-align: center; }
+              .hp-ingr .hp-ico { background: #fff; }
+              .hp-ingr b { font-size: 12.5px; font-weight: 600; line-height: 1.3; }
 
-    
-      
-          
-          
-            <details class="product-info__desc product-info__desc--ingredients" open="">
-              <summary class="product-info__desc-title">Ingredients</summary>
-              <div class="product-info__desc-body">
-                <ul class="product-info__benefits">
-                  
-                    <li class="product-info__benefit">
-                      
-                        <img src="./assets/Lemon_Citric_Acid_40x.png" alt="" width="40" height="40" loading="lazy">
-                      
-                      <span>Natural Citric Acid</span>
-                    </li>
-                  
-                    <li class="product-info__benefit">
-                      
-                        <img src="./assets/Coconut_Surfactants_40x.png" alt="" width="40" height="40" loading="lazy">
-                      
-                      <span>Coconut Based Surfactants</span>
-                    </li>
-                  
-                    <li class="product-info__benefit">
-                      
-                        <img src="./assets/IFRA_ddecf615-89d3-4738-9807-953daf38edc5_40x.png" alt="" width="40" height="40" loading="lazy">
-                      
-                      <span>IFRA Certified Fragrance</span>
-                    </li>
-                  
+              /* why */
+              .hp-why img { display: block; width: 100%; height: auto; border-radius: 14px; }
+
+              /* planet */
+              .hp-planet { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+              .hp-planet li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 14px; }
+              .hp-planet b { display: block; font-size: 14px; font-weight: 700; }
+              .hp-planet span { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+              .hp-foot { margin: 8px 0 0; font-size: 11px; color: var(--muted); }
+
+
+              /* specs */
+              .hp-specs { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.45; }
+              .hp-specs th, .hp-specs td { padding: 9px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+              .hp-specs th { width: 38%; padding-right: 12px; font-weight: 600; color: var(--muted); }
+
+              @media (min-width: 750px) {
+                .hp-hl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+                .hp-hl li:first-child { grid-column: 1 / -1; }
+                .hp-planet { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+                .hp-planet li { grid-template-columns: 1fr; justify-items: start; }
+              }
+              @media (max-width: 340px) {
+                .hp-steps b { font-size: 11.5px; }
+                .hp-ingr b { font-size: 11.5px; }
+              }
+            </style>
+
+            <div class="hp-info">
+              <section aria-labelledby="hp-hl-t">
+                <h2 id="hp-hl-t">Why you'll love it</h2>
+                <ul class="hp-hl">
+                  <li><span class="hp-ico"><img src="./assets/Minimal_Scrubbing_3333aba5-f280-4ca7-8359-119f004b6adf_40x.png" alt="" width="40" height="40" loading="lazy"></span><span><span class="hp-flag">India's 1st</span><b>Foaming formula</b><span>Clings to taps and walls, so you scrub less</span></span></li>
+                  <li><span class="hp-ico"><img src="./assets/Shining_40x.png" alt="" width="40" height="40" loading="lazy"></span><b>Sparkling shine</b><span>Cleans the toughest hard-water stains</span></li>
+                  <li><span class="hp-ico"><img src="./assets/Tough_on_Stain_40x.png" alt="" width="40" height="40" loading="lazy"></span><b>All-in-one</b><span>One spray for taps, showers, tiles and more</span></li>
+                  <li><span class="hp-ico"><img src="./assets/Plant_Based.png" alt="" width="40" height="40" loading="lazy"></span><b>Powered by nature</b><span>Natural, eco-friendly cleaner</span></li>
+                  <li><span class="hp-ico"><img src="./assets/Non_Toxic_1005bb50-5195-48e2-a18f-55136da19eae.png" alt="" width="40" height="40" loading="lazy"></span><b>Non-toxic</b><span>No toxic fumes; IFRA allergen-free fragrance</span></li>
                 </ul>
-                
-                  <div class="product-info__ingredient-image" style="display:none;">
-                    <img src="./assets/Website_Images_Lime_Scale-08.jpg" alt="" loading="lazy">
-                  </div>
-                
-              </div>
-            </details>
-          
+              </section>
 
-        
-    
-      
-          
-          
-            <details class="product-info__desc product-info__desc--why" open="">
-              <summary class="product-info__desc-title">
-                Why Happi Planet
-              </summary>
-              <div class="product-info__desc-body">
-                <div class="product-info__why-image">
-                  <img src="./assets/Website_Images_Lime_Scale-06_6220e488-dc07-42a1-906b-ab4bc95df823.jpg" alt="" loading="lazy">
-                </div>
-              </div>
-            </details>
-          
+              <section aria-labelledby="hp-how-t">
+                <h2 id="hp-how-t">How to use</h2>
+                <ol class="hp-steps">
+                  <li><span class="hp-ico hp-num">1</span><b>Spray foam on the stain</b></li>
+                  <li><span class="hp-ico hp-num">2</span><b><em>60 sec</em>Let it rest</b></li>
+                  <li><span class="hp-ico hp-num">3</span><b>Scrub &amp; rinse with water</b></li>
+                  <li><span class="hp-ico hp-num">4</span><b>Wipe dry with a cloth</b></li>
+                </ol>
+              </section>
 
-        
-    
-      
-          
-          
-            <details class="product-info__desc product-info__desc--faq">
-              <summary class="product-info__desc-title">FAQs</summary>
-              <div class="product-info__desc-body">
-                
-                  <details class="product-info__desc product-info__desc--faq-item">
-                    <summary class="product-info__desc-title">Does it have a strong smell?</summary>
-                    <div class="product-info__desc-body"><div class="metafield-rich_text_field"><p>No, it has a pleasant, mild fragrance that doesn't leave any lasting chemical odor.</p></div></div>
-                  </details>
-                
-                  <details class="product-info__desc product-info__desc--faq-item">
-                    <summary class="product-info__desc-title">How often should I use this product?</summary>
-                    <div class="product-info__desc-body"><div class="metafield-rich_text_field"><p>Use it daily to keep a clean and fresh bathroom. For areas with hard water buildup, you may use it 2-3 times a week initially until buildup is removed.</p></div></div>
-                  </details>
-                
-                  <details class="product-info__desc product-info__desc--faq-item">
-                    <summary class="product-info__desc-title">How does the foaming action work?</summary>
-                    <div class="product-info__desc-body"><div class="metafield-rich_text_field"><p>The unique foaming formula clings to vertical surfaces, allowing maximum contact time with limescale and stains. This ensures better cleaning efficiency compared to regular liquid cleaners that run off quickly.</p></div></div>
-                  </details>
-                
-                  <details class="product-info__desc product-info__desc--faq-item">
-                    <summary class="product-info__desc-title">What types of surfaces can I use this cleaner on?</summary>
-                    <div class="product-info__desc-body"><div class="metafield-rich_text_field"><p>It's specially formulated to be gentle yet effective on all bathroom and kitchen fixtures, including taps, faucets, mirrors, sinks, glass, tiles, sink, fittings, shower heads, etc.</p></div></div>
-                  </details>
-                
-              </div>
-            </details>
-          
 
-        
-    
-      <div class="prod__available-offers">
-            
-              <div class="offers-heading" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
-                <div style="display:flex;align-items:center;gap:8px;">
-                  
-                    <svg width="24" height="24" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <circle cx="50" cy="50" r="45" fill="#00605e" opacity="0.2"></circle>
-                      <circle cx="50" cy="50" r="40" fill="#00605e"></circle>
-                      <text x="50" y="52" font-size="50" font-weight="bold" fill="white" text-anchor="middle" dominant-baseline="middle">%</text>
-                    </svg>
-                  
-                  <h3 class="text-lg font-semibold" style="color:#00605e;margin:0;">Special Offer</h3>
-                </div>
-                <div class="offers-deal-ends-pill">
-                  <span class="deal-ends-label">DEAL ENDS IN :</span>
-                  <span class="offer-deal-timer__pill" id="offers-countdown-template--23156897415404__main">01m : 08s</span>
-                </div>
-              </div>
-            
-            <script>
-              (function(){
-                var secs=120;
-                var el=document.getElementById('offers-countdown-template--23156897415404__main');
-                function tick(){
-                  var m=String(Math.floor(secs/60)).padStart(2,'0');
-                  var s=String(secs%60).padStart(2,'0');
-                  if(el)el.textContent=m+'m : '+s+'s';
-                  secs=secs>0?secs-1:120;
-                }
-                tick();setInterval(tick,1000);
-              })();
-            </script>
+              <section aria-labelledby="hp-ingr-t">
+                <h2 id="hp-ingr-t">What's inside</h2>
+                <ul class="hp-ingr">
+                  <li><span class="hp-ico"><img src="./assets/Lemon_Citric_Acid_40x.png" alt="" width="40" height="40" loading="lazy"></span><b>Natural Citric Acid</b></li>
+                  <li><span class="hp-ico"><img src="./assets/Coconut_Surfactants_40x.png" alt="" width="40" height="40" loading="lazy"></span><b>Coconut-Based Surfactants</b></li>
+                  <li><span class="hp-ico"><img src="./assets/IFRA_ddecf615-89d3-4738-9807-953daf38edc5_40x.png" alt="" width="40" height="40" loading="lazy"></span><b>IFRA-Certified Fragrance</b></li>
+                </ul>
+              </section>
 
-            <div class="offers-container flex gap-4">
+              <section class="hp-why" aria-labelledby="hp-why-t">
+                <h2 id="hp-why-t">Why Happi Planet</h2>
+                <img src="./assets/Website_Images_Lime_Scale-06_6220e488-dc07-42a1-906b-ab4bc95df823.jpg" alt="Why Happi Planet: comparison with regular cleaners" loading="lazy">
+              </section>
 
-                            <!-- Offer 3 -->
-              
-                
-                
-                
-                
+              <section aria-labelledby="hp-planet-t">
+                <h2 id="hp-planet-t">Kind to the planet</h2>
+                <ul class="hp-planet">
+                  <li><span class="hp-stat">100%</span><span><b>Recyclable paper box</b><span>100% recyclable paper packaging</span></span></li>
+                  <li><span class="hp-stat">100%</span><span><b>Recycled plastic bottle</b><span>Made from 100% recycled plastic; reuse it or recycle it</span></span></li>
+                  <li><span class="hp-stat"><img src="./assets/Eco_Friendly.png" alt="" width="40" height="40" loading="lazy"></span><span><b>Readily biodegradable&#8224;</b><span>Plant-based formula breaks down quickly after use</span></span></li>
+                </ul>
+                <p class="hp-foot">&#8224; Refers to product afterlife. Readily biodegradable based on lab study.</p>
+              </section>
 
-                <div class="offer-card" data-offer-code="HAPPI8" style="border: 2px solid #00605e; border-radius: 12px; padding: 10px 8px; flex: 1; position: relative; background: #f8fbff;">
-                  
-                    <div class="offer-badge" style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: #00605e; color: white; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; text-transform: uppercase; white-space: nowrap;">
-                      Smart Deal
-                    </div>
-                  
-                  <div class="offer-content" style="margin-top: 6px;">
-                    <h4 class="offer-title" style="font-size: 14px; font-weight: 700; margin-bottom: 6px; text-align: center; line-height: 1.3;">
-                      <a href="https://www.happi-planet.com/pages/build-your-bundle-pack-of-2?variant=47470304198892" style="color: inherit;">
-                        GET 2 PRODUCTS AT 379
-                      </a>
-                    </h4>
-                  </div>
-                </div>
-              
 
-              <!-- Offer 1 -->
-              
-                
-                
-                
-                
-
-                <div class="offer-card" data-offer-code="HAPPI2" style="border: 2px solid #00605e; border-radius: 12px; padding: 10px 8px; flex: 1; position: relative; background: #f8fbff;">
-                  
-                    <div class="offer-badge" style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: #cc162d; color: white; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; text-transform: uppercase; white-space: nowrap;">
-                      MOST POPULAR
-                    </div>
-                  
-                  <div class="offer-content" style="margin-top: 6px;">
-                    <h4 class="offer-title" style="font-size: 14px; font-weight: 700; margin-bottom: 6px; text-align: center; line-height: 1.3;">
-                      <a href="https://www.happi-planet.com/pages/build-your-bundle-pack-of-5?variant=47470304198892" style="color: inherit;">
-                        GET 3 PRODUCTS AT 549
-                      </a>
-                    </h4>
-                  </div>
-                </div>
-              
-
-              <!-- Offer 2 -->
-              
-                
-                
-                
-                
-
-                <div class="offer-card" data-offer-code="HAPPI3" style="border: 2px solid #00605e; border-radius: 12px; padding: 10px 8px; flex: 1; position: relative; background: #f8fbff;">
-                  
-                    <div class="offer-badge" style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: #00605e; color: white; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; text-transform: uppercase; white-space: nowrap;">
-                      Best Value
-                    </div>
-                  
-                  <div class="offer-content" style="margin-top: 6px;">
-                    <h4 class="offer-title" style="font-size: 14px; font-weight: 700; margin-bottom: 6px; text-align: center; line-height: 1.3;">
-                      <a href="https://www.happi-planet.com/pages/build-your-bundle-pack-of-5?variant=47470304198892" style="color: inherit;">
-                        GET 5 PRODUCTS AT 799
-                      </a>
-                    </h4>
-                  </div>
-                </div>
-              
-
+              <section aria-labelledby="hp-spec-t">
+                <h2 id="hp-spec-t">Product details</h2>
+                <table class="hp-specs">
+                  <tbody>
+                    <tr><th scope="row">Net volume</th><td>500 ml</td></tr>
+                    <tr><th scope="row">Product type</th><td>Liquid</td></tr>
+                    <tr><th scope="row">Country of origin</th><td>India</td></tr>
+                    <tr><th scope="row">MRP</th><td>₹299 (inclusive of all taxes)</td></tr>
+                    <tr><th scope="row">Marketed by</th><td>Happi Planet Eco Product Pvt Ltd, 4/92, 14-A Road, Wadala, Mumbai 400031</td></tr>
+                    <tr><th scope="row">Manufactured &amp; packed at</th><td>Megamorph Marketing Pvt Ltd, Jigani Indl Area, Jigani, Karnataka 560105</td></tr>
+                  </tbody>
+                </table>
+                <p class="hp-foot">All images are for representation only. Please read the batch, manufacturing and expiry details on the physical product.</p>
+              </section>
             </div>
-          </div>
 
-
-        
-    
-      
-          
-          
-            <details class="product-info__desc product-info__desc--how-to-use">
-              <summary class="product-info__desc-title">How to Use</summary>
-              <div class="product-info__desc-body">
-                
-                  <p>1. Spray the foam on affected area.</p>
-                
-                  <p>2. Let it rest for 60 seconds.</p>
-                
-                  <p>3. Scrub &amp; rinse with water.</p>
-                
-                  <p>4. Wipe water away with a dry cloth.</p>
-                
-              </div>
-            </details>
           
 
         
@@ -4681,51 +4905,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       
           
             
-            
+          
 
+    
+      
+          
+          
             
-
-            <details class="product-info__desc" open="">
-              <summary class="product-info__desc-title">Packaging &amp; Materials</summary>
-              <div class="product-info__desc-body">
-                <p><span class="metafield-multi_line_text_field">Eco-Friendly Packaging<br>
-We're proud to use 100% recyclable paper packaging, minimizing our environmental impact while ensuring your product arrives safely.<br>
-<br>
-100% Recycled Plastic Bottle<br>
-Each product comes in a bottle which is made from 100% recycled plastic that's not only recyclable but perfect for reuse. Give it a second life or recycle it – either way, you're helping the planet.</span></p>
-                
-              </div>
-            </details>
           
 
         
     
       
           
+          
             
-            
+          
 
+        
+    
+      
+          
+          
             
+          
 
-            <details class="product-info__desc">
-              <summary class="product-info__desc-title">More Details</summary>
-              <div class="product-info__desc-body">
-                <div class="metafield-rich_text_field"><p><strong>Product Type: </strong>Liquid<br>
-<br>
-<strong>Marketed By: </strong>Happi Planet Eco Product Pvt Ltd. 4/92, 14-A Road, Wadala, Mumbai - 400031<br>
-<br>
-<strong>Manufactured At / Packed At: </strong>Megamorph Marketing Pvt Ltd, Jigani Indl Area, Jigani, Karnataka 560105<br>
-<br>
-<strong>Country of Origin: </strong>India<br>
-<br>
-<strong>Net Volume: </strong>500ml<br>
-<br>
-<strong>MRP: </strong>₹299 (Inclusive of all taxes)<br>
-<br>
-<strong>Disclaimer: </strong>All images are for representation purposes only. You are advised to read the batch details, manufacturing details &amp; expiry on the physical product.</p></div>
-                
-              </div>
-            </details>
+        
+    
+      
+
+
+        
+    
+      
+          
+          
+            
           
 
         
@@ -4737,15 +4952,31 @@ Each product comes in a bottle which is made from 100% recycled plastic that's n
 
             
 
-            <details class="product-info__desc" open="">
-              <summary class="product-info__desc-title">Sustainability</summary>
-              <div class="product-info__desc-body">
-                <p><span class="metafield-multi_line_text_field">Our plant based, non-toxic &amp; biodegradable formulations break down quickly after use, without leaving any toxins in the environment.<br>
-<br>
-✝ Refers to product afterlife. Product is readily biodegradable based on lab study.</span></p>
-                
-              </div>
-            </details>
+            
+          
+
+        
+    
+      
+          
+            
+            
+
+            
+
+            
+          
+
+        
+    
+      
+          
+            
+            
+
+            
+
+            
           
 
         
@@ -6759,7 +6990,140 @@ Each product comes in a bottle which is made from 100% recycled plastic that's n
     }
   })();
 </script>
-</div><div id="shopify-section-template--23156897415404__177160795232d0dafc" class="shopify-section">
+</div><!-- Desktop layout (>= 990px): reels, before/after and the info blocks leave the narrow right column and sit full width below the product hero. Mobile is untouched. -->
+    <style>
+      @media (min-width: 990px) {
+        .hp-desk { --teal: #006056; --ink: #17211f; --muted: #4c5b58; --line: #e1e9e7; --mint: #f2f8f6;
+          display: grid; gap: 64px; max-width: 1342px; margin: 64px auto 0; padding: 0 40px; font-family: 'Poppins', sans-serif; }
+
+        /* before/after: fill its column and get a heading like its neighbour */
+        .hp-desk .hp-desk__ba .ba_heading_section { margin: 0; text-align: left; }
+        .hp-desk .hp-desk__ba .ba_heading_section::before { content: "See the difference"; display: block; margin: 0 0 18px; font: 700 24px/1.25 'Poppins', sans-serif; color: var(--ink); letter-spacing: -0.01em; }
+        .hp-desk .hp-desk__ba .bai_section { margin: 0; padding: 0; }
+        .hp-desk .hp-desk__ba .bai_wrapper { padding: 0; justify-content: stretch; overflow: visible; }
+        .hp-desk .hp-desk__ba .bai_card { width: 100%; border-radius: 18px; box-shadow: 0 10px 30px -18px rgba(10, 31, 28, .5); }
+        .hp-desk .hp-desk__ba .ba_image_section { width: 100%; height: 480px; }
+        .hp-desk .hp-desk__ba .resize img { width: var(--hp-ba-w, 600px) !important; height: 100% !important; }
+
+        .product-info .hp-reels { margin-top: 28px; }
+        .product-info .hp-reels__title { font-size: 20px; }
+        .hp-desk .hp-info { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 64px 56px; margin: 0; }
+        .hp-desk .hp-info > * { grid-column: span 12; min-width: 0; }
+        .hp-desk .hp-info h2 { margin-bottom: 18px; font-size: 24px; }
+        .hp-desk .hp-desk__ba { grid-column: span 6; align-self: start; }
+        .hp-desk .hp-info > section[aria-labelledby="hp-hl-t"] { grid-column: span 6; }
+        .hp-desk .hp-info > section[aria-labelledby="hp-how-t"] { grid-column: span 7; }
+        .hp-desk .hp-info > section[aria-labelledby="hp-ingr-t"] { grid-column: span 5; }
+        .hp-desk .hp-info > section[aria-labelledby="hp-why-t"] { grid-column: 1 / span 5; grid-row: span 2; align-self: start; }
+        .hp-desk .hp-info > section[aria-labelledby="hp-planet-t"] { grid-column: 6 / span 7; }
+        .hp-desk .hp-info > section[aria-labelledby="hp-spec-t"] { grid-column: 6 / span 7; }
+
+        .hp-desk .hp-hl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .hp-desk .hp-hl li { padding: 18px 16px; }
+        .hp-desk .hp-hl b { font-size: 15px; }
+        .hp-desk .hp-hl span { font-size: 13.5px; }
+
+        .hp-desk .hp-steps { padding: 28px 16px; border-radius: 18px; background: var(--mint); }
+        .hp-desk .hp-steps::before { top: 49px; }
+        .hp-desk .hp-steps .hp-ico { width: 52px; height: 52px; }
+        .hp-desk .hp-steps b { font-size: 14px; }
+        .hp-desk .hp-ingr { gap: 12px; }
+        .hp-desk .hp-ingr li { padding: 22px 10px; }
+        .hp-desk .hp-ingr b { font-size: 14px; }
+
+        .hp-desk .hp-planet { grid-template-columns: 1fr; gap: 12px; }
+        .hp-desk .hp-planet li { grid-template-columns: auto minmax(0, 1fr); justify-items: stretch; padding: 16px; }
+        .hp-desk .hp-planet b { font-size: 15px; }
+        .hp-desk .hp-planet span { font-size: 13.5px; }
+
+        .hp-desk .hp-specs th, .hp-desk .hp-specs td { padding: 12px 0; font-size: 13.5px; }
+      }
+    </style>
+    <script>
+      (function () {
+        var mq = window.matchMedia('(min-width: 990px)');
+        var page = document.querySelector('.product-page');
+        var info = document.querySelector('.hp-info');
+        var reels = document.querySelector('.hp-reels');
+        if (!page || !info) return;
+        var ba = null;
+        var col = info.parentElement;
+        for (var i = 0; i < col.children.length; i++) {
+          var c = col.children[i];
+          if (c !== info && c.querySelector && c.querySelector('.ba_heading_section')) { ba = c; break; }
+        }
+        var moved = [ba, info].filter(Boolean);
+        var marks = moved.map(function (el) { var m = document.createComment('hp-desk-slot'); el.parentNode.insertBefore(m, el); return m; });
+        var desk = document.createElement('div');
+        desk.className = 'hp-desk';
+        page.parentNode.insertBefore(desk, page.nextSibling);
+        function apply() {
+          if (mq.matches) {
+            desk.appendChild(info);
+            if (ba) { ba.classList.add('hp-desk__ba'); info.insertBefore(ba, info.firstChild); }
+          } else {
+            moved.forEach(function (el, k) { marks[k].parentNode.insertBefore(el, marks[k].nextSibling); });
+            if (ba) ba.classList.remove('hp-desk__ba');
+          }
+          syncBa();
+          window.dispatchEvent(new Event('resize'));
+        }
+        function syncBa() {
+          if (!ba) return;
+          var sec = ba.querySelector('.ba_image_section');
+          if (sec) ba.style.setProperty('--hp-ba-w', sec.getBoundingClientRect().width + 'px');
+        }
+        window.addEventListener('resize', function () { if (mq.matches) syncBa(); });
+        apply();
+        (mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply));
+      })();
+    </script>
+<section class="tp-faq" aria-labelledby="tp-faq-title">
+      <div class="tp-faq__inner">
+        <p class="tp-faq__eyebrow">Got questions?</p>
+        <h2 class="tp-faq__title" id="tp-faq-title">Frequently asked questions</h2>
+        <div class="tp-faq__list">
+          <details class="tp-faq__item" open>
+            <summary class="tp-faq__q"><span>Does it have a strong smell?</span><span class="tp-faq__icon" aria-hidden="true"></span></summary>
+            <div class="tp-faq__a"><p>No, it has a pleasant, mild fragrance that doesn't leave any lasting chemical odour.</p></div>
+          </details>
+          <details class="tp-faq__item">
+            <summary class="tp-faq__q"><span>How often should I use this product?</span><span class="tp-faq__icon" aria-hidden="true"></span></summary>
+            <div class="tp-faq__a"><p>Use it daily to keep a clean and fresh bathroom. For areas with hard-water buildup, use it 2&ndash;3 times a week at first until the buildup is removed.</p></div>
+          </details>
+          <details class="tp-faq__item">
+            <summary class="tp-faq__q"><span>How does the foaming action work?</span><span class="tp-faq__icon" aria-hidden="true"></span></summary>
+            <div class="tp-faq__a"><p>The foaming formula clings to vertical surfaces, so it stays in contact with limescale and stains for longer. That cleans better than regular liquid cleaners, which run off quickly.</p></div>
+          </details>
+          <details class="tp-faq__item">
+            <summary class="tp-faq__q"><span>What surfaces can I use it on?</span><span class="tp-faq__icon" aria-hidden="true"></span></summary>
+            <div class="tp-faq__a"><p>It's gentle yet effective on bathroom and kitchen fixtures, including taps, faucets, mirrors, sinks, glass, tiles, fittings and shower heads.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <style>
+      .tp-faq{padding:40px 16px 8px;font-family:Poppins,sans-serif}
+      .tp-faq__inner{max-width:820px;margin:0 auto}
+      .tp-faq__eyebrow{margin:0;text-align:center;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#4c8a84}
+      .tp-faq__title{margin:4px 0 20px;text-align:center;font-size:24px;font-weight:800;line-height:1.2;color:#00605e}
+      .tp-faq__list{display:flex;flex-direction:column;gap:10px}
+      .tp-faq__item{border:1px solid #d6e9e5;border-radius:14px;background:#fff;transition:background .2s,border-color .2s}
+      .tp-faq__item[open]{background:#f1f7f6;border-color:#bcdcd7}
+      .tp-faq__q{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 16px;cursor:pointer;list-style:none;font-size:15px;font-weight:700;line-height:1.35;color:#1d2b2a}
+      .tp-faq__q::-webkit-details-marker{display:none}
+      .tp-faq__q::marker{content:""}
+      .tp-faq__q:focus-visible{outline:3px solid #ffd27a;outline-offset:2px;border-radius:14px}
+      .tp-faq__icon{position:relative;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#00605e}
+      .tp-faq__icon::before,.tp-faq__icon::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:#fff;transition:transform .25s}
+      .tp-faq__icon::after{transform:rotate(90deg)}
+      .tp-faq__item[open] .tp-faq__icon::after{transform:rotate(0)}
+      .tp-faq__a{padding:0 16px 16px;font-size:14px;font-weight:500;line-height:1.6;color:#4f5f5d}
+      .tp-faq__a p{margin:0}
+      @media (min-width:750px){.tp-faq{padding:56px 24px 16px}.tp-faq__title{font-size:30px}.tp-faq__q{padding:18px 22px;font-size:16px}.tp-faq__a{padding:0 22px 20px;font-size:15px}}
+      @media (prefers-reduced-motion:reduce){.tp-faq__icon::before,.tp-faq__icon::after{transition:none}}
+    </style>
+<div id="shopify-section-template--23156897415404__177160795232d0dafc" class="shopify-section">
   
     <div id="shopify-block-Ad0s5bU52SW5qc1BNO__judge_me_reviews_review_widget_qCrmji" class="shopify-block shopify-app-block">
 
