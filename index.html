@@ -4771,30 +4771,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           
             <!-- Product info as visual blocks (replaces the About / Ingredients / Why / FAQs / How to Use / Packaging / More Details / Sustainability dropdowns) -->
             <style>
-              .hp-info { --teal: #006056; --ink: #17211f; --muted: #4c5b58; --line: #e1e9e7; --mint: #f2f8f6; --amber: #b07510;
-                display: grid; gap: 26px; margin: 26px 0 10px; font-family: 'Poppins', sans-serif; color: var(--ink); letter-spacing: -0.005em; }
+              .hp-info { --teal: var(--hpd-teal); --ink: var(--hpd-ink); --muted: var(--hpd-muted); --line: var(--hpd-line); --mint: var(--hpd-mint); --amber: var(--hpd-amber);
+                display: grid; gap: 26px; margin: 26px 0 10px; font-family: var(--hpd-face); color: var(--ink); letter-spacing: -0.005em; }
               .hp-info h2 { margin: 0 0 12px; font-size: 18px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
               .hp-info svg { display: block; }
-              .hp-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #e3f1ed; color: var(--teal); flex: none; }
+              .hp-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--hpd-tint); color: var(--teal); flex: none; }
               .hp-ico img { width: 28px; height: 28px; object-fit: contain; }
               .hp-num { font-size: 17px; font-weight: 800; color: var(--teal); }
-              .hp-stat { display: grid; place-items: center; min-width: 56px; height: 44px; padding: 0 8px; border-radius: 12px; background: #e3f1ed; color: var(--teal); font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+              .hp-stat { display: grid; place-items: center; min-width: 56px; height: 44px; padding: 0 8px; border-radius: 12px; background: var(--hpd-tint); color: var(--teal); font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
               .hp-stat img { width: 28px; height: 28px; object-fit: contain; }
 
               /* highlights */
               .hp-hl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-              .hp-hl li { display: grid; gap: 8px; align-content: start; padding: 14px 12px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+              .hp-hl li { display: grid; gap: 8px; align-content: start; padding: 14px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--hpd-paper); }
               .hp-hl b { display: block; font-size: 14px; font-weight: 700; line-height: 1.3; }
               .hp-hl span { font-size: 12.5px; line-height: 1.45; color: var(--muted); }
-              .hp-hl li:first-child { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; background: var(--mint); border-color: #cfe3dd; }
+              .hp-hl li:first-child { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; background: var(--mint); border-color: var(--hpd-mint-line); }
               .hp-hl li:first-child b { font-size: 15px; }
-              .hp-hl .hp-flag { display: inline-block; line-height: 1.4; margin-bottom: 2px; padding: 2px 8px; border-radius: 999px; background: var(--teal); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+              .hp-hl .hp-flag { display: inline-block; line-height: 1.4; margin-bottom: 2px; padding: 2px 8px; border-radius: 999px; background: var(--teal); color: var(--hpd-paper); font-size: 10px; font-weight: 700; letter-spacing: 0; text-transform: none; }
 
               /* how to use */
               .hp-steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
-              .hp-steps::before { content: ""; position: absolute; top: 21px; left: 12.5%; right: 12.5%; height: 2px; background: repeating-linear-gradient(90deg, #b9d6ce 0 6px, transparent 6px 11px); }
+              .hp-steps::before { content: ""; position: absolute; top: 21px; left: 12.5%; right: 12.5%; height: 2px; background: repeating-linear-gradient(90deg, var(--hpd-dash) 0 6px, transparent 6px 11px); }
               .hp-steps li { position: relative; display: grid; justify-items: center; gap: 8px; text-align: center; counter-increment: step; }
-              .hp-steps .hp-ico { width: 44px; height: 44px; border-radius: 999px; background: #fff; border: 2px solid var(--teal); }
+              .hp-steps .hp-ico { width: 44px; height: 44px; border-radius: 999px; background: var(--hpd-paper); border: 2px solid var(--teal); }
               .hp-steps .hp-num { font-size: 16px; }
               .hp-steps b { font-size: 12.5px; font-weight: 600; line-height: 1.3; }
               .hp-steps em { display: block; font-style: normal; font-weight: 800; color: var(--teal); font-size: 14px; }
@@ -4803,7 +4803,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               /* ingredients */
               .hp-ingr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
               .hp-ingr li { display: grid; justify-items: center; gap: 8px; padding: 14px 8px; border-radius: 14px; background: var(--mint); text-align: center; }
-              .hp-ingr .hp-ico { background: #fff; }
+              .hp-ingr .hp-ico { background: var(--hpd-paper); }
               .hp-ingr b { font-size: 12.5px; font-weight: 600; line-height: 1.3; }
 
               /* why */
@@ -4819,14 +4819,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
               /* specs */
               .hp-specs { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.45; }
-              .hp-specs th, .hp-specs td { padding: 9px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+              .hp-specs th, .hp-specs td { padding: 8px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
               .hp-specs th { width: 38%; padding-right: 12px; font-weight: 600; color: var(--muted); }
 
               @media (min-width: 750px) {
                 .hp-hl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
                 .hp-hl li:first-child { grid-column: 1 / -1; }
                 .hp-planet { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-                .hp-planet li { grid-template-columns: 1fr; justify-items: start; }
+                .hp-planet li { grid-template-columns: minmax(0, 1fr); justify-items: start; }
               }
               @media (max-width: 340px) {
                 .hp-steps b { font-size: 11.5px; }
@@ -4868,7 +4868,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
               <section class="hp-why" aria-labelledby="hp-why-t">
                 <h2 id="hp-why-t">Why Happi Planet</h2>
-                <img src="./assets/Website_Images_Lime_Scale-06_6220e488-dc07-42a1-906b-ab4bc95df823.jpg" alt="Why Happi Planet: comparison with regular cleaners" loading="lazy">
+                <!-- Rows carried over from the brand's "Why Happi Planet?" creative (Website_Images_Lime_Scale-06) -->
+                <div class="hp-cmp">
+                  <table class="hp-cmp__t">
+                    <thead>
+                      <tr>
+                        <td></td>
+                        <th scope="col" class="hp-cmp__us"><img src="./assets/WebsiteImagesLimeScale-01_7dde5639-eabb-439c-a335-dd2493db5827_small.jpg" alt="" width="40" height="40" loading="lazy"><span>Happi Planet</span></th>
+                        <th scope="col" class="hp-cmp__them"><span class="hp-cmp__bottle" role="img" aria-label="Plain white spray bottle"></span><span>Regular cleaners</span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">Foaming formulation for reduced scrubbing</th><td class="hp-cmp__us"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg><span class="hp-sr">Yes</span></td><td class="hp-cmp__them"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm37.66,130.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg><span class="hp-sr">No</span></td></tr>
+                      <tr><th scope="row">No toxic fumes</th><td class="hp-cmp__us"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg><span class="hp-sr">Yes</span></td><td class="hp-cmp__them"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm37.66,130.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg><span class="hp-sr">No</span></td></tr>
+                      <tr><th scope="row">Plant based, natural &amp; eco-friendly</th><td class="hp-cmp__us"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg><span class="hp-sr">Yes</span></td><td class="hp-cmp__them"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm37.66,130.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg><span class="hp-sr">No</span></td></tr>
+                      <tr><th scope="row">Safe for all surfaces</th><td class="hp-cmp__us"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg><span class="hp-sr">Yes</span></td><td class="hp-cmp__them"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm37.66,130.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg><span class="hp-sr">No</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
               </section>
 
               <section aria-labelledby="hp-planet-t">
@@ -4882,20 +4899,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </section>
 
 
-              <section aria-labelledby="hp-spec-t">
-                <h2 id="hp-spec-t">Product details</h2>
-                <table class="hp-specs">
-                  <tbody>
-                    <tr><th scope="row">Net volume</th><td>500 ml</td></tr>
-                    <tr><th scope="row">Product type</th><td>Liquid</td></tr>
-                    <tr><th scope="row">Country of origin</th><td>India</td></tr>
-                    <tr><th scope="row">MRP</th><td>₹299 (inclusive of all taxes)</td></tr>
-                    <tr><th scope="row">Marketed by</th><td>Happi Planet Eco Product Pvt Ltd, 4/92, 14-A Road, Wadala, Mumbai 400031</td></tr>
-                    <tr><th scope="row">Manufactured &amp; packed at</th><td>Megamorph Marketing Pvt Ltd, Jigani Indl Area, Jigani, Karnataka 560105</td></tr>
-                  </tbody>
-                </table>
-                <p class="hp-foot">All images are for representation only. Please read the batch, manufacturing and expiry details on the physical product.</p>
-              </section>
             </div>
 
           
@@ -6992,51 +6995,98 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 </div><!-- Desktop layout (>= 990px): reels, before/after and the info blocks leave the narrow right column and sit full width below the product hero. Mobile is untouched. -->
     <style>
+      /* Hallmark · redesign: full (desktop >= 990px, lower sections only) · brand: Happi Planet teal + Poppins, kept · mobile untouched · copy: verbatim */
+      /* critique: three container widths (1342 / 820 / 1200) and four card treatments fought each other; now one 12-column container that matches the hero's edges, one heading style, one card, one rhythm */
+      /* waive 24b: the off-scale steps left (.hp-info, .hp-hl, .hp-steps, .hp-ingr, .hp-specs, .tp-faq base) are the approved mobile rhythm, kept as is; desktop is on the 4px scale */
+      /* answered F5: .hp-steps .hp-ico holds the step number, .tp-faq__icon is the open/close control, neither is a decorative icon coin */
+      :root {
+        --hpd-teal: #006056; --hpd-teal-deep: #004a42; --hpd-ink: #17211f; --hpd-muted: #4c5b58;
+        --hpd-line: #e1e9e7; --hpd-mint: #f2f8f6; --hpd-mint-line: #cfe3dd; --hpd-paper: #fdfefd; --hpd-tint: #e3f1ed; --hpd-dash: #b9d6ce; --hpd-amber: #b07510;
+        --hpd-faq-line: #d6e9e5; --hpd-faq-open: #f1f7f6; --hpd-faq-open-line: #bcdcd7; --hpd-faq-ink: #1d2b2a; --hpd-faq-muted: #4f5f5d; --hpd-focus: #ffd27a; --hpd-panel-a: #eef7f4; --hpd-panel-b: #e2f1ec; --hpd-coin-shadow: rgba(0, 74, 66, .45); --hpd-on-teal: #cfe6e1; --hpd-on-teal-line: rgba(255, 255, 255, .2); --hpd-no: #c4434a;
+        --hpd-face: 'Poppins', sans-serif;
+        --hpd-row: 96px; --hpd-col-gap: 48px; --hpd-radius: 16px;
+      }
       @media (min-width: 990px) {
-        .hp-desk { --teal: #006056; --ink: #17211f; --muted: #4c5b58; --line: #e1e9e7; --mint: #f2f8f6;
-          display: grid; gap: 64px; max-width: 1342px; margin: 64px auto 0; padding: 0 40px; font-family: 'Poppins', sans-serif; }
+        /* one container for everything below the hero: the hero's own edges (40px gutters), capped so the grid stops growing past 1920 */
+        .hp-desk, .tp-faq .tp-faq__inner { box-sizing: border-box; width: 100%; max-width: 1920px; margin-inline: auto; padding-inline: 40px; }
+        .hp-desk { display: block; margin-top: var(--hpd-row); font-family: var(--hpd-face); color: var(--hpd-ink); }
 
-        /* before/after: fill its column and get a heading like its neighbour */
+        /* one grid, named rows: each row is two halves that start on the same line */
+        .hp-desk .hp-info { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--hpd-col-gap); row-gap: var(--hpd-row); margin: 0;
+          grid-template-areas:
+            "ba ba ba ba ba ba hl hl hl hl hl hl"
+            "how how how how how how how how ingr ingr ingr ingr"
+            "why why why why why why why planet planet planet planet planet"; }
+        .hp-desk .hp-info > * { min-width: 0; }
+        .hp-desk .hp-desk__ba { grid-area: ba; }
+        .hp-desk .hp-info > section[aria-labelledby="hp-hl-t"] { grid-area: hl; }
+        .hp-desk .hp-info > section[aria-labelledby="hp-how-t"] { grid-area: how; }
+        .hp-desk .hp-info > section[aria-labelledby="hp-ingr-t"] { grid-area: ingr; }
+        .hp-desk .hp-info > section[aria-labelledby="hp-why-t"] { grid-area: why; }
+        .hp-desk .hp-info > section[aria-labelledby="hp-planet-t"] { grid-area: planet; align-self: stretch; }
+
+        /* one heading style for every section */
+        .hp-desk .hp-info h2, .hp-desk .hp-desk__ba .ba_heading_section::before, .tp-faq .tp-faq__title {
+          margin: 0 0 24px; font: 700 28px/1.2 var(--hpd-face); letter-spacing: -0.015em; color: var(--hpd-ink); text-align: left; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+
+        /* before / after */
         .hp-desk .hp-desk__ba .ba_heading_section { margin: 0; text-align: left; }
-        .hp-desk .hp-desk__ba .ba_heading_section::before { content: "See the difference"; display: block; margin: 0 0 18px; font: 700 24px/1.25 'Poppins', sans-serif; color: var(--ink); letter-spacing: -0.01em; }
+        .hp-desk .hp-desk__ba .ba_heading_section::before { content: "See the difference"; display: block; }
         .hp-desk .hp-desk__ba .bai_section { margin: 0; padding: 0; }
         .hp-desk .hp-desk__ba .bai_wrapper { padding: 0; justify-content: stretch; overflow: visible; }
-        .hp-desk .hp-desk__ba .bai_card { width: 100%; border-radius: 18px; box-shadow: 0 10px 30px -18px rgba(10, 31, 28, .5); }
-        .hp-desk .hp-desk__ba .ba_image_section { width: 100%; height: 480px; }
+        .hp-desk .hp-desk__ba .bai_card { width: 100%; border-radius: var(--hpd-radius); box-shadow: none; border: 1px solid var(--hpd-line); }
+        .hp-desk .hp-desk__ba .ba_image_section { width: 100%; height: 520px; }
         .hp-desk .hp-desk__ba .resize img { width: var(--hp-ba-w, 600px) !important; height: 100% !important; }
+
+        /* one card: white, hairline, 16px radius; mint is kept for the single lead card and the steps band */
+        .hp-desk .hp-hl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .hp-desk .hp-hl li, .hp-desk .hp-ingr li { border: 1px solid var(--hpd-line); border-radius: var(--hpd-radius); background: var(--hpd-paper); padding: 24px; }
+        .hp-desk .hp-hl li:first-child { background: var(--hpd-mint); border-color: var(--hpd-mint-line); }
+        .hp-desk .hp-hl li { min-height: 150px; }
+        .hp-desk .hp-hl b, .hp-desk .hp-ingr b { font-size: 16px; font-weight: 700; color: var(--hpd-ink); }
+        .hp-desk .hp-hl span { font-size: 14px; line-height: 1.5; color: var(--hpd-muted); }
+        .hp-desk .hp-hl .hp-flag { color: var(--hpd-paper); font-size: 11px; letter-spacing: 0; text-transform: none; }
+
+        /* how to use: a band the height of the ingredients list beside it */
+        .hp-desk .hp-steps { height: calc(100% - 58px); box-sizing: border-box; align-content: center; padding: 32px 24px; border-radius: var(--hpd-radius); background: var(--hpd-mint); border: 1px solid var(--hpd-mint-line); }
+        .hp-desk .hp-steps::before { top: 58px; }
+        .hp-desk .hp-steps .hp-ico { width: 56px; height: 56px; }
+        .hp-desk .hp-steps b { font-size: 15px; font-weight: 600; color: var(--hpd-ink); }
+        .hp-desk .hp-steps em { color: var(--hpd-teal); }
+
+        /* what's inside: a list, icon beside the name, so it stacks to the band's height */
+        .hp-desk .hp-ingr { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+        .hp-desk .hp-ingr li { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; gap: 16px; padding: 16px 20px; text-align: left; }
+        .hp-desk .hp-ingr .hp-ico { background: var(--hpd-mint); }
+
+        /* why happi planet: the brand's comparison, sized to the column beside it */
+
+        /* kind to the planet: three cards across, then the details */
+        .hp-desk .hp-foot { margin-top: 12px; font-size: 12px; color: var(--hpd-muted); }
+
+        /* FAQ: same container, heading on the left third, questions on the right */
+        .tp-faq.tp-faq { padding: var(--hpd-row) 0 0; }
+        .tp-faq .tp-faq__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--hpd-col-gap); align-items: start; }
+        .tp-faq__eyebrow { display: none; }
+        .tp-faq .tp-faq__title { grid-column: 1 / span 4; position: sticky; top: 120px; }
+        .tp-faq .tp-faq__list { grid-column: 5 / span 8; }
+        .tp-faq__item { border-color: var(--hpd-line); border-radius: var(--hpd-radius); }
+        .tp-faq__item[open] { background: var(--hpd-mint); border-color: var(--hpd-mint-line); }
+        .tp-faq .tp-faq__q { font-size: 16px; padding: 20px 24px; color: var(--hpd-ink); }
+        .tp-faq__q:focus-visible { outline: 2px solid var(--hpd-teal); outline-offset: 2px; }
+        .tp-faq .tp-faq__a { padding: 0 24px 24px; font-size: 15px; color: var(--hpd-muted); }
+
+        /* the reviews below line up with the same edges */
+        .jdgm-review-widget.jdgm-widget { max-width: none !important; box-sizing: border-box; width: 100%; padding-inline: 40px; margin-top: var(--hpd-row) !important; }
 
         .product-info .hp-reels { margin-top: 28px; }
         .product-info .hp-reels__title { font-size: 20px; }
-        .hp-desk .hp-info { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 64px 56px; margin: 0; }
-        .hp-desk .hp-info > * { grid-column: span 12; min-width: 0; }
-        .hp-desk .hp-info h2 { margin-bottom: 18px; font-size: 24px; }
-        .hp-desk .hp-desk__ba { grid-column: span 6; align-self: start; }
-        .hp-desk .hp-info > section[aria-labelledby="hp-hl-t"] { grid-column: span 6; }
-        .hp-desk .hp-info > section[aria-labelledby="hp-how-t"] { grid-column: span 7; }
-        .hp-desk .hp-info > section[aria-labelledby="hp-ingr-t"] { grid-column: span 5; }
-        .hp-desk .hp-info > section[aria-labelledby="hp-why-t"] { grid-column: 1 / span 5; grid-row: span 2; align-self: start; }
-        .hp-desk .hp-info > section[aria-labelledby="hp-planet-t"] { grid-column: 6 / span 7; }
-        .hp-desk .hp-info > section[aria-labelledby="hp-spec-t"] { grid-column: 6 / span 7; }
-
-        .hp-desk .hp-hl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-        .hp-desk .hp-hl li { padding: 18px 16px; }
-        .hp-desk .hp-hl b { font-size: 15px; }
-        .hp-desk .hp-hl span { font-size: 13.5px; }
-
-        .hp-desk .hp-steps { padding: 28px 16px; border-radius: 18px; background: var(--mint); }
-        .hp-desk .hp-steps::before { top: 49px; }
-        .hp-desk .hp-steps .hp-ico { width: 52px; height: 52px; }
-        .hp-desk .hp-steps b { font-size: 14px; }
-        .hp-desk .hp-ingr { gap: 12px; }
-        .hp-desk .hp-ingr li { padding: 22px 10px; }
-        .hp-desk .hp-ingr b { font-size: 14px; }
-
-        .hp-desk .hp-planet { grid-template-columns: 1fr; gap: 12px; }
-        .hp-desk .hp-planet li { grid-template-columns: auto minmax(0, 1fr); justify-items: stretch; padding: 16px; }
-        .hp-desk .hp-planet b { font-size: 15px; }
-        .hp-desk .hp-planet span { font-size: 13.5px; }
-
-        .hp-desk .hp-specs th, .hp-desk .hp-specs td { padding: 12px 0; font-size: 13.5px; }
+      }
+      @media (min-width: 990px) and (max-width: 1279px) {
+        .hp-desk .hp-info { grid-template-areas:
+            "ba ba ba ba ba ba hl hl hl hl hl hl"
+            "how how how how how how how ingr ingr ingr ingr ingr"
+            "why why why why why why why planet planet planet planet planet"; }
       }
     </style>
     <script>
@@ -7054,6 +7104,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
         var moved = [ba, info].filter(Boolean);
         var marks = moved.map(function (el) { var m = document.createComment('hp-desk-slot'); el.parentNode.insertBefore(m, el); return m; });
+        var planet = info.querySelector('section[aria-labelledby="hp-planet-t"]');
+        var spec = info.querySelector('section[aria-labelledby="hp-spec-t"]');
+        var side = document.createElement('div');
+        side.className = 'hp-desk__side';
         var desk = document.createElement('div');
         desk.className = 'hp-desk';
         page.parentNode.insertBefore(desk, page.nextSibling);
@@ -7078,6 +7132,78 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         (mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply));
       })();
     </script>
+    <style>
+      /* Kind to the planet: a teal brand band, the one dark moment in the lower page. Product details: a quiet label/value list in one hairline card */
+      .hp-info section[aria-labelledby="hp-planet-t"] { padding: 24px 20px; border-radius: 20px; background: var(--hpd-teal); color: var(--hpd-paper); }
+      .hp-info section[aria-labelledby="hp-planet-t"] h2, .hp-desk .hp-info section[aria-labelledby="hp-planet-t"] h2 { color: var(--hpd-paper); }
+      .hp-info .hp-planet { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; padding: 0; list-style: none; background: none; border-radius: 0; }
+      .hp-info .hp-planet li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px 0; border: 0; border-top: 1px solid var(--hpd-on-teal-line); background: none; }
+      .hp-info .hp-planet li:first-child { border-top: 0; padding-top: 4px; }
+      .hp-info .hp-planet .hp-stat { display: grid; place-items: center; width: 56px; height: 56px; min-width: 0; padding: 0; border-radius: 999px;
+        background: var(--hpd-paper); color: var(--hpd-teal); font-size: 15px; font-weight: 800; letter-spacing: -0.02em; box-shadow: none; }
+      .hp-info .hp-planet .hp-stat img { width: 30px; height: 30px; object-fit: contain; }
+      .hp-info .hp-planet li > span:last-child { display: grid; gap: 4px; }
+      .hp-info .hp-planet b { font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--hpd-paper); }
+      .hp-info .hp-planet li > span:last-child > span { font-size: 13px; line-height: 1.45; color: var(--hpd-on-teal); }
+      .hp-info section[aria-labelledby="hp-planet-t"] .hp-foot { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--hpd-on-teal-line); font-size: 12px; line-height: 1.45; color: var(--hpd-on-teal); }
+
+      .hp-info .hp-specs { display: table; width: 100%; border-collapse: collapse; border: 0; border-radius: 0; overflow: visible; }
+      .hp-info .hp-specs tbody { display: table-row-group; background: none; }
+      .hp-info .hp-specs tr { display: table-row; padding: 0; background: none; }
+      .hp-info .hp-specs th, .hp-info .hp-specs td { padding: 12px 0; border: 0; border-bottom: 1px solid var(--hpd-line); text-align: left; vertical-align: top; }
+      .hp-info .hp-specs tr:last-child th, .hp-info .hp-specs tr:last-child td { border-bottom: 0; }
+      .hp-info .hp-specs th { width: 40%; padding-right: 16px; font-size: 13px; font-weight: 500; line-height: 1.45; color: var(--hpd-muted); }
+      .hp-info .hp-specs td { font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--hpd-ink); }
+      .hp-info section[aria-labelledby="hp-spec-t"] { --spec-pad: 20px; }
+      .hp-info section[aria-labelledby="hp-spec-t"] .hp-specs { border-collapse: separate; border-spacing: 0; padding: 4px var(--spec-pad); border: 1px solid var(--hpd-line); border-radius: 16px; background: var(--hpd-paper); }
+      .hp-info section[aria-labelledby="hp-spec-t"] .hp-foot { margin: 12px 0 0; font-size: 12px; line-height: 1.45; color: var(--hpd-muted); }
+
+      /* Why Happi Planet: the creative's four claims as a comparison table; the Happi Planet column is the lit one */
+      .hp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .hp-cmp { border: 1px solid var(--hpd-line); border-radius: 16px; background: var(--hpd-paper); overflow: hidden; }
+      .hp-cmp__t { width: 100%; border-collapse: collapse; table-layout: fixed; }
+      .hp-cmp__t thead td { width: 48%; }
+      .hp-cmp__t th, .hp-cmp__t td { padding: 12px; border: 0; border-top: 1px solid var(--hpd-line); text-align: center; vertical-align: middle; }
+      .hp-cmp__t thead th, .hp-cmp__t thead td { border-top: 0; }
+      .hp-cmp__t tbody th { padding-left: 16px; text-align: left; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--hpd-ink); }
+      .hp-cmp__t thead th { padding: 16px 8px 12px; font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--hpd-muted); }
+      .hp-cmp__t thead th span { display: block; }
+      .hp-cmp__t thead .hp-cmp__us { background: var(--hpd-teal); color: var(--hpd-paper); }
+      .hp-cmp__t thead .hp-cmp__us img { display: block; width: 36px; height: 36px; margin: 0 auto 8px; border-radius: 10px; object-fit: cover; background: var(--hpd-paper); }
+      /* the plain white bottle, cropped from the brand's own comparison creative */
+      .hp-cmp__t thead .hp-cmp__bottle { display: block; width: 36px; height: 36px; margin: 0 auto 8px; border-radius: 10px;
+        background: var(--hpd-paper) url("./assets/Website_Images_Lime_Scale-06_6220e488-dc07-42a1-906b-ab4bc95df823.jpg") no-repeat 99.13% 24.12% / 309.09% auto; }
+      .hp-cmp__t tbody .hp-cmp__us { background: var(--hpd-mint); color: var(--hpd-teal); border-top-color: var(--hpd-mint-line); }
+      .hp-cmp__t tbody .hp-cmp__them { color: var(--hpd-no); }
+      .hp-cmp__t svg { display: inline-block; width: 26px; height: 26px; vertical-align: middle; }
+
+      @media (min-width: 990px) {
+        .hp-info section[aria-labelledby="hp-planet-t"] { padding: 32px; }
+        .hp-info .hp-planet .hp-stat { width: 64px; height: 64px; font-size: 16px; }
+        .hp-info .hp-planet .hp-stat img { width: 34px; height: 34px; }
+        .hp-info .hp-planet b { font-size: 16px; }
+        .hp-info .hp-planet li { padding: 20px 0; }
+        .hp-info .hp-planet li > span:last-child > span { font-size: 14px; }
+        .hp-info section[aria-labelledby="hp-planet-t"] .hp-foot { margin-top: 8px; padding-top: 16px; }
+
+        .hp-cmp__t th, .hp-cmp__t td { padding: 20px 16px; }
+        .hp-cmp__t thead td { width: 52%; }
+        .hp-cmp__t tbody th { padding-left: 28px; font-size: 16px; }
+        .hp-cmp__t thead th { padding: 24px 16px 20px; font-size: 15px; }
+        .hp-cmp__t thead .hp-cmp__us img { width: 48px; height: 48px; }
+                .hp-cmp__t thead .hp-cmp__bottle { width: 48px; height: 48px; }
+        .hp-cmp__t svg { width: 30px; height: 30px; }
+
+        .hp-info section[aria-labelledby="hp-spec-t"] { --spec-pad: 28px; }
+        .hp-info section[aria-labelledby="hp-spec-t"] .hp-specs { display: block; }
+        .hp-info .hp-specs tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; }
+        .hp-info .hp-specs tr { display: grid; grid-template-columns: 36% minmax(0, 1fr); border-bottom: 1px solid var(--hpd-line); }
+        .hp-info .hp-specs tr:nth-last-child(-n+2) { border-bottom: 0; }
+        .hp-info .hp-specs th, .hp-info .hp-specs td { padding: 16px 0; border-bottom: 0; }
+        .hp-info .hp-specs th { width: auto; font-size: 14px; }
+        .hp-info .hp-specs td { font-size: 15px; }
+      }
+    </style>
 <section class="tp-faq" aria-labelledby="tp-faq-title">
       <div class="tp-faq__inner">
         <p class="tp-faq__eyebrow">Got questions?</p>
@@ -7099,29 +7225,59 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <summary class="tp-faq__q"><span>What surfaces can I use it on?</span><span class="tp-faq__icon" aria-hidden="true"></span></summary>
             <div class="tp-faq__a"><p>It's gentle yet effective on bathroom and kitchen fixtures, including taps, faucets, mirrors, sinks, glass, tiles, fittings and shower heads.</p></div>
           </details>
+          <details class="tp-faq__item tp-faq__item--specs">
+            <summary class="tp-faq__q"><span>Product details &amp; manufacturer info</span><span class="tp-faq__icon" aria-hidden="true"></span></summary>
+            <div class="tp-faq__a">
+              <table class="hp-specs">
+                  <tbody>
+                    <tr><th scope="row">Net volume</th><td>500 ml</td></tr>
+                    <tr><th scope="row">Product type</th><td>Liquid</td></tr>
+                    <tr><th scope="row">Country of origin</th><td>India</td></tr>
+                    <tr><th scope="row">MRP</th><td>₹299 (inclusive of all taxes)</td></tr>
+                    <tr><th scope="row">Marketed by</th><td>Happi Planet Eco Product Pvt Ltd, 4/92, 14-A Road, Wadala, Mumbai 400031</td></tr>
+                    <tr><th scope="row">Manufactured &amp; packed at</th><td>Megamorph Marketing Pvt Ltd, Jigani Indl Area, Jigani, Karnataka 560105</td></tr>
+                  </tbody>
+                </table>
+              <p class="tp-faq__note">All images are for representation only. Please read the batch, manufacturing and expiry details on the physical product.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
     <style>
-      .tp-faq{padding:40px 16px 8px;font-family:Poppins,sans-serif}
+      .tp-faq{padding:40px 16px 8px;font-family:var(--hpd-face)}
       .tp-faq__inner{max-width:820px;margin:0 auto}
-      .tp-faq__eyebrow{margin:0;text-align:center;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#4c8a84}
-      .tp-faq__title{margin:4px 0 20px;text-align:center;font-size:24px;font-weight:800;line-height:1.2;color:#00605e}
+      .tp-faq__eyebrow{display:none}
+      .tp-faq__title{margin:4px 0 20px;text-align:center;font-size:24px;font-weight:800;line-height:1.2;color:var(--hpd-teal)}
       .tp-faq__list{display:flex;flex-direction:column;gap:10px}
-      .tp-faq__item{border:1px solid #d6e9e5;border-radius:14px;background:#fff;transition:background .2s,border-color .2s}
-      .tp-faq__item[open]{background:#f1f7f6;border-color:#bcdcd7}
-      .tp-faq__q{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 16px;cursor:pointer;list-style:none;font-size:15px;font-weight:700;line-height:1.35;color:#1d2b2a}
+      .tp-faq__item{border:1px solid var(--hpd-faq-line);border-radius:14px;background:var(--hpd-paper);transition:background .2s,border-color .2s}
+      .tp-faq__item[open]{background:var(--hpd-faq-open);border-color:var(--hpd-faq-open-line)}
+      .tp-faq__q{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 16px;cursor:pointer;list-style:none;font-size:15px;font-weight:700;line-height:1.35;color:var(--hpd-faq-ink)}
       .tp-faq__q::-webkit-details-marker{display:none}
       .tp-faq__q::marker{content:""}
-      .tp-faq__q:focus-visible{outline:3px solid #ffd27a;outline-offset:2px;border-radius:14px}
-      .tp-faq__icon{position:relative;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#00605e}
-      .tp-faq__icon::before,.tp-faq__icon::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:#fff;transition:transform .25s}
+      .tp-faq__q:focus-visible{outline:3px solid var(--hpd-focus);outline-offset:2px;border-radius:14px}
+      .tp-faq__icon{position:relative;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--hpd-teal)}
+      .tp-faq__icon::before,.tp-faq__icon::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:var(--hpd-paper);transition:transform .25s}
       .tp-faq__icon::after{transform:rotate(90deg)}
       .tp-faq__item[open] .tp-faq__icon::after{transform:rotate(0)}
-      .tp-faq__a{padding:0 16px 16px;font-size:14px;font-weight:500;line-height:1.6;color:#4f5f5d}
+      .tp-faq__a{padding:0 16px 16px;font-size:14px;font-weight:500;line-height:1.6;color:var(--hpd-faq-muted)}
       .tp-faq__a p{margin:0}
       @media (min-width:750px){.tp-faq{padding:56px 24px 16px}.tp-faq__title{font-size:30px}.tp-faq__q{padding:18px 22px;font-size:16px}.tp-faq__a{padding:0 22px 20px;font-size:15px}}
       @media (prefers-reduced-motion:reduce){.tp-faq__icon::before,.tp-faq__icon::after{transition:none}}
+          /* Product details, now the last FAQ item: a label/value list, two columns on desktop */
+      .tp-faq .hp-specs { display: block; width: 100%; margin: 4px 0 0; border: 0; }
+      .tp-faq .hp-specs tbody { display: grid; grid-template-columns: minmax(0, 1fr); }
+      .tp-faq .hp-specs tr { display: grid; grid-template-columns: 40% minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--hpd-faq-line); }
+      .tp-faq .hp-specs th, .tp-faq .hp-specs td { width: auto; padding: 0; border: 0; text-align: left; vertical-align: top; }
+      .tp-faq .hp-specs th { font-size: 13px; font-weight: 500; line-height: 1.45; color: var(--hpd-faq-muted); }
+      .tp-faq .hp-specs td { font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--hpd-faq-ink); }
+      .tp-faq .tp-faq__note { margin: 12px 0 0; font-size: 12px; line-height: 1.45; color: var(--hpd-faq-muted); }
+      @media (min-width: 990px) {
+        .tp-faq .hp-specs tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+        .tp-faq .hp-specs tr { grid-template-columns: 38% minmax(0, 1fr); padding: 16px 0; }
+        .tp-faq .hp-specs th { font-size: 14px; }
+        .tp-faq .hp-specs td { font-size: 15px; }
+      }
     </style>
 <div id="shopify-section-template--23156897415404__177160795232d0dafc" class="shopify-section">
   

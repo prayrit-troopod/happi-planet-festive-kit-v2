@@ -10,9 +10,9 @@ Product column (mobile order, also the desktop right column):
 - **USP panels:** "Cleans better" and "Safe for you", replacing the Effectively Cleaning / Safe for you dropdowns.
 - **Special Offer:** moved up to sit right after the USP panels, away from the Add To Cart buttons.
 
-Product info (was nine dropdowns, now visual blocks): Why you'll love it, How to use (4 steps), What's inside, Why Happi Planet, Kind to the planet, Product details. FAQs are a separate full-width section above Customer Reviews.
+Product info (was nine dropdowns, now visual blocks): Why you'll love it, How to use (4 steps), What's inside, Why Happi Planet (a comparison table, Happi Planet vs regular cleaners, replacing the creative), and Kind to the planet (a teal band). FAQs are a separate section above Customer Reviews; Product details & manufacturer info is the last FAQ item, closed by default.
 
-- **Desktop (990px and up):** the before/after slider and the info blocks sit full width below the product hero in two-column rows, and mobile is unchanged. In the theme these should be separate sections; the preview moves them with a small script.
+- **Desktop (990px and up):** the before/after slider and the info blocks sit below the product hero on one 12-column grid aligned to the hero's edges, with one heading and card style; the FAQ has its heading on the left and questions on the right. Mobile keeps its order. In the theme these should be separate sections; the preview moves them with a small script.
 - **Sticky cart bar:** the rotating offer slide reads "Trial Special · Get 6 products @ ₹499". The festive marquee is removed.
 - **Icons:** Happi Planet's own icon images; small UI controls use Phosphor icons.
 
@@ -21,3 +21,4 @@ Notes:
 - Third-party analytics and pixels from the original page are disabled in this preview.
 - Placeholders: the kit link (`/products/festive-starter-kit`) and variant ID, the reel videos, and the review summary, which is written for this product only. Each product needs its own summary.
 - Product details list MRP ₹299 while the price block shows M.R.P. ₹249; the brand needs to confirm which is right.
+- The comparison table carries the creative's "Safe for all surfaces" claim, which conflicts with the old "Do not use on Italian marble" note; the brand should confirm or soften it.
