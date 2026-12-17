@@ -4759,6 +4759,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
   });
 </script>
+<script>
+  /* Before/after hint: when the slider first comes into view, the split glides right, then left, and settles back in the middle. Runs once, stops the moment someone touches it, skipped for reduced motion. */
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.ba_image_section').forEach(function (section) {
+      var resize = section.querySelector('.resize');
+      var handle = section.querySelector('.handel');
+      var before = section.querySelector('.ba_overlay_text');
+      var after = section.querySelector('.ba_overlay_lay_text');
+      if (!resize || !handle) return;
+      var stopped = false, raf = 0;
+      function set(pct) {
+        resize.style.width = pct + '%';
+        handle.style.left = pct + '%';
+        if (before) before.style.opacity = pct <= 10 ? 0 : 1;
+        if (after) after.style.opacity = pct >= 90 ? 0 : 1;
+      }
+      function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+      var start = parseFloat(handle.style.left) || 50;
+      var legs = [[start, 78, 900], [78, 22, 1300], [22, start, 900]];
+      function play() {
+        var leg = 0, t0 = 0;
+        function frame(now) {
+          if (stopped) return;
+          if (!t0) t0 = now;
+          var l = legs[leg], t = Math.min(1, (now - t0) / l[2]);
+          set(l[0] + (l[1] - l[0]) * ease(t));
+          if (t < 1) { raf = requestAnimationFrame(frame); return; }
+          leg++; t0 = 0;
+          if (leg < legs.length) raf = requestAnimationFrame(frame);
+        }
+        raf = requestAnimationFrame(frame);
+      }
+      ['pointerdown', 'touchstart'].forEach(function (ev) {
+        section.addEventListener(ev, function () { stopped = true; cancelAnimationFrame(raf); }, { passive: true });
+      });
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { io.disconnect(); setTimeout(play, 250); }
+      }, { threshold: 0.6 });
+      io.observe(section);
+    });
+  });
+</script>
 
 
 
